@@ -54,6 +54,26 @@ $$('[data-yt]').forEach(b => b.addEventListener('click', () => {
   b.replaceWith(f);
 }));
 
+// Decorative waveforms, drawn from each title so every piece has its own shape
+$$('.wave[data-seed]').forEach((w, k) => {
+  let h = 2166136261;
+  for (const ch of w.dataset.seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  let s = (h >>> 0) % 2147483646 + 1;
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const N = 96, W = 2.2, G = 1.1, H = 40;
+  const p1 = rnd() * 6, p2 = rnd() * 6, swell = 0.35 + rnd() * 0.4;
+  let bars = '';
+  for (let i = 0; i < N; i++) {
+    const x = i / (N - 1);
+    const env = Math.sin(Math.PI * Math.min(1, x * 1.08)) ** 0.6 * (0.55 + 0.45 * Math.sin(x * 5 + p1) ** 2) + swell * Math.exp(-((x - 0.68) ** 2) / 0.02);
+    const v = Math.max(0.08, Math.min(1, env * (0.55 + 0.45 * rnd()) * (0.8 + 0.2 * Math.sin(x * 23 + p2))));
+    const bh = v * H;
+    bars += `<rect x="${(i * (W + G)).toFixed(1)}" y="${((H - bh) / 2).toFixed(1)}" width="${W}" height="${bh.toFixed(1)}" rx="1.1"/>`;
+  }
+  const VW = N * (W + G) - G, id = 'wg' + k;
+  w.innerHTML = `<svg viewBox="0 0 ${VW.toFixed(1)} ${H}" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#8e1b2e"/><stop offset=".6" stop-color="#c2405a"/><stop offset="1" stop-color="#e8a6b1"/></linearGradient></defs><g class="base">${bars}</g><g class="lit" fill="url(#${id})">${bars}</g></svg>`;
+});
+
 // Catalogue filters
 const chips = $$('.chip');
 chips.forEach(c => c.addEventListener('click', () => {

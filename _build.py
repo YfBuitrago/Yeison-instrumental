@@ -108,7 +108,8 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
 def tour_block(h='h2', kicker='European tour 2027', show_count=True):
     rows = ''.join(f'<li{" class=\"home\"" if "Wiener" in hall else ""}><time datetime="{d}">{dd}</time><span class="hall">{e(hall)}</span><span class="city">{c}</span></li>' for d, dd, hall, c in TOUR)
     count = '<div class="count"><b data-until="2027-02-19">76</b><span>days to the premiere in Dortmund</span></div>' if show_count else ''
-    return f'''<section class="band wineband tour" id="tour" aria-labelledby="tour-h">
+    return f'''<section class="band aurora-band tour" id="tour" aria-labelledby="tour-h">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap grid">
     <div>
       <p class="kicker" style="color:#f6c9d1">{kicker}</p>
@@ -131,6 +132,17 @@ def track(title, forces, key, lst=False):
     return f'''<article class="track"><h3>{e(title)}</h3><p>{e(forces)}</p>
   <button class="play" type="button" data-sc="{SC[key]}"{lattr}><span class="dot">{PLAY}</span><span>Play recording<small>Opens the SoundCloud player</small></span></button>
   <div class="embed"></div></article>'''
+
+
+PAUSE_I = '<svg class="pause" width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
+
+def wrow(i, title, forces, key, lst=False):
+    lattr = ' data-list' if lst else ''
+    return f'''<li><button class="wrow" type="button" data-sc="{SC[key]}" data-target="wv-{i}" aria-expanded="false"{lattr}>
+  <span class="dot"><svg class="play-i" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>{PAUSE_I}</span>
+  <span><span class="tt">{e(title)}</span><span class="ff">{e(forces)}</span></span>
+  <span class="wave" data-seed="{e(title)}" aria-hidden="true"></span>
+  <span class="src">SoundCloud</span></button><div class="embed" id="wv-{i}"></div></li>'''
 
 
 def vid(yid, title, text, img=None):
@@ -159,12 +171,14 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <p class="kicker">Recordings</p>
     <h2 id="listen-h">Listen now</h2>
-    <p class="lede">Three recordings to start with. Every work in the catalogue has its recording or concert video.</p>
-    <div class="tracks" style="margin-top:44px">
-      {track('Das grüne Wunder', 'For orchestra. Wiener Konzerthaus, 2024', 'dgw')}
-      {track('Inaudita Tempora', 'Joseph Haydn Saal, mdw Vienna, 2025', 'inaudita')}
-      {track('Begegnungen mit dem Krieg', 'For saxophone quartet', 'begeg', True)}
-    </div>
+    <p class="lede">Five recordings to start with. Press a title to play it here.</p>
+    <ol class="wlist">
+      {wrow(0, 'Das grüne Wunder', 'For orchestra', 'dgw')}
+      {wrow(1, 'Inaudita Tempora', 'Live at the Joseph Haydn Saal, Vienna', 'inaudita')}
+      {wrow(2, 'Begegnungen mit dem Krieg', 'For saxophone quartet', 'begeg', True)}
+      {wrow(3, 'Memoria del Extravío', 'Live in Düsseldorf', 'extravio')}
+      {wrow(4, 'Das Haus und das Feuer', 'For recitation and ensemble', 'haus')}
+    </ol>
     <p style="margin-top:30px"><a class="link" href="works.html">See all works {ARROW}</a></p>
   </div>
 </section>
