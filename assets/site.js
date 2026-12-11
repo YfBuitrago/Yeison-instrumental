@@ -92,6 +92,14 @@ $$('[data-until]').forEach(el => {
   else if (box) { box.hidden = true; }
 });
 
+// Footer: next concert from today's local date; hidden once the dates have passed
+$$('.nextc[data-dates]').forEach(a => {
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const next = JSON.parse(a.dataset.dates).find(([d]) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd) >= t; });
+  if (!next) { a.hidden = true; return; }
+  a.querySelector('.nc').textContent = next[1] + ': Cimarrones at ' + next[2];
+});
+
 // Lightbox
 const lb = $('dialog.lb');
 if (lb) {

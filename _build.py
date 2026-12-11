@@ -69,6 +69,14 @@ ALL_SOC = HEAD_SOC + ['LinkedIn']
 FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238e1b2e'/%3E%3Cstop offset='1' stop-color='%232a0610'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f3ece4'%3EYB%3C/text%3E%3C/svg%3E"
 
 
+def next_concert():
+    # Footer line: the next tour date, kept current in the browser by site.js
+    data = json.dumps([[d, f"{dd} {d[:4]}", hall] for d, dd, hall, _ in TOUR], ensure_ascii=False)
+    d, dd, hall, _ = TOUR[0]
+    return (f'<a class="nextc" href="events.html" data-dates="{e(data)}"><span class="lbl">Next concert</span>'
+            f'<span class="nc">{dd} {d[:4]}: Cimarrones at {e(hall)}</span><span class="go">{ARROW}</span></a>')
+
+
 def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
     url = DOMAIN + '/' + ('' if fname == 'index.html' else fname)
     nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a></li>' for h, t in NAV)
@@ -115,9 +123,9 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a class="logo" href="index.html">Yeison Buitrago Vargas</a><p>Colombian composer and conductor based in Vienna. Concert music for orchestra, ensembles, voices and live electronics.</p><div class="fsoc">{icon_links(ALL_SOC)}</div></div>
+      <div><a class="logo" href="index.html">Yeison Buitrago Vargas</a>{next_concert()}<div class="fsoc">{icon_links(ALL_SOC)}</div></div>
       <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
-      <div><h4>Listen and follow</h4><ul>{''.join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for u, n, _ in SOCIAL)}</ul></div>
+      <div><h4>Contact</h4><p class="fcta">Commissions, performances and score requests.</p><a class="link" href="contact.html">Get in touch {ARROW}</a></div>
     </div>
     <div class="legal"><span>© 2026 Yeison Buitrago Vargas. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
   </div>
