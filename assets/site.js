@@ -39,8 +39,10 @@ $$('[data-sc]').forEach(b => b.addEventListener('click', () => {
   const slot = b.dataset.target ? document.getElementById(b.dataset.target) : b.parentElement.querySelector('.embed');
   const open = b.getAttribute('aria-expanded') === 'true';
   if (b.hasAttribute('aria-expanded')) {
+    if (b.dataset.target && b.closest('.cat')) b.closest('li').querySelectorAll('[aria-expanded="true"]').forEach(x => x !== b && x.setAttribute('aria-expanded', 'false'));
     b.setAttribute('aria-expanded', String(!open));
-    if (open) { slot.innerHTML = ''; slot.classList.remove('on'); return; }
+    slot.innerHTML = ''; slot.classList.remove('on', 'vid');
+    if (open) return;
   }
   loadSC(slot, b.dataset.sc, b.hasAttribute('data-list'));
   if (!b.hasAttribute('aria-expanded')) b.remove();
@@ -79,8 +81,36 @@ const chips = $$('.chip');
 chips.forEach(c => c.addEventListener('click', () => {
   chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
   const f = c.dataset.f;
-  $$('.cat>li').forEach(li => { li.hidden = f !== 'all' && !(li.dataset.cat || '').split(' ').includes(f); });
+  $$('.cat>li').forEach(li => { li.hidden = f !== 'all' && !!li.dataset.cat && !li.dataset.cat.split(' ').includes(f); });
+  $$('[data-grp]').forEach(g => { g.hidden = f !== 'all' && g.dataset.grp !== f; });
 }));
+
+// YouTube inside a catalogue row: opens under the row, toggles like Listen
+$$('[data-ytslot]').forEach(b => b.addEventListener('click', () => {
+  const slot = document.getElementById(b.dataset.target);
+  const open = b.getAttribute('aria-expanded') === 'true';
+  slot.parentElement.querySelectorAll('[aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+  slot.innerHTML = ''; slot.classList.remove('on', 'vid');
+  if (open) return;
+  b.setAttribute('aria-expanded', 'true');
+  const f = document.createElement('iframe');
+  f.title = b.getAttribute('aria-label') || 'YouTube video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  const t = parseInt(b.dataset.start || '0', 10);
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.ytslot + '?autoplay=1&rel=0' + (t ? '&start=' + t : '');
+  slot.append(f); slot.classList.add('on', 'vid');
+}));
+
+// Contact form: arriving from "Request score" fills in the topic and the work
+{
+  const w = new URLSearchParams(location.search).get('work');
+  const topic = document.getElementById('c-topic'), msg = document.getElementById('c-msg');
+  if (w && topic && msg) {
+    topic.value = 'Score request';
+    msg.value = 'I would like to request the perusal score of ' + w.slice(0, 120) + '.\n\n';
+  }
+}
 
 // Countdown to the tour premiere (local date)
 $$('[data-until]').forEach(el => {

@@ -124,7 +124,7 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
   <div class="wrap">
     <div class="fgrid">
       <div><a class="logo" href="index.html">Yeison Buitrago Vargas</a>{next_concert()}<div class="fsoc">{icon_links(ALL_SOC)}</div></div>
-      <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
+      <div><h4>Explore</h4><ul>{''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[:1] + [('arrangements.html', 'Arrangements')] + NAV[1:])}</ul></div>
       <div><h4>Contact</h4><p class="fcta">Commissions, performances and score requests.</p><a class="link" href="contact.html">Get in touch {ARROW}</a></div>
     </div>
     <div class="legal"><span>© 2026 Yeison Buitrago Vargas. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
@@ -272,58 +272,98 @@ page('index.html', 'Yeison Buitrago Vargas, composer, conductor and educator',
      home, home_ld)
 
 # ---------- WORKS ----------
-WORKS = [
-    dict(t='Cimarrones', new=True, f='Overture for symphony orchestra, 2026', cat='orch',
-         p='Commissioned by the Filarmónica Joven de Colombia and Fundación Bolívar Davivienda. European tour, February and March 2027, conducted by Andrés Orozco-Estrada.', tour=True),
-    dict(t='Das grüne Wunder', f='For orchestra', cat='orch', sc='dgw',
-         p="Wiener Konzerthaus, June 2024. National tour of Colombia with the Youth Philharmonic of Colombia, conducted by Paolo Bortolameolli, August 2026."),
-    dict(t='Obertura Concertante', f='Concert overture', cat='orch',
-         p='EAFIT Symphony Orchestra, conducted by Daniel Ruda Blanco. Festival MedeSax, Medellín, July 2026.'),
-    dict(t='Memorias de los espíritus del agua', f='For chamber orchestra and choir. Texts by Wiñay Mallki (Fredy Chikangana)', cat='orch voice', yt='sFlo7YuvIF8',
-         p='Ehrphilharmonie Wien, conducted by Andrea Götsch. Premiere at the Ehrbar Saal, Vienna, 19 April 2026.'),
-    dict(t='Die Hyaden', f='For 12 violins', cat='ens', yt='h-Kncfiw7ho',
-         p='Ensemble Konstellationen, conducted by Jaime Wolfson. Premiere at Suena Festival, Klangtheater, mdw Vienna, May 2026.'),
-    dict(t='Begegnungen mit dem Krieg', f='For saxophone quartet', cat='ens', sc='begeg', lst=True, p='Complete recording in three movements.'),
-    dict(t='Das Haus und das Feuer', f='For recitation and ensemble', cat='ens voice', sc='haus', p=''),
-    dict(t='Impromptu para marimba', f='For solo marimba', cat='solo', sc='marimba', p=''),
-    dict(t='Inaudita Tempora', f='', cat='', sc='inaudita', p='Joseph Haydn Saal, University of Music and Performing Arts Vienna, January 2025.'),
-    dict(t='Memoria del Extravío', f='', cat='', sc='extravio', yt='vFrbo3OHrfU', p='Robert Schumann Hochschule Düsseldorf, Germany.'),
-    dict(t='Vislumbrando la Llanura', f='', cat='', yt='4IAwv5u4Vc0', p='Auditorio Fabio Lozano, Bogotá, Colombia.'),
-    dict(t='Noldes Mondacht', f='', cat='', sc='nolde', p=''),
-]
-rows = []
-for i, w in enumerate(WORKS):
+# Full catalogue, taken from the catalogue PDF (_data/catalogue.json).
+CAT = json.load(open(os.path.join(OUT, '_data', 'catalogue.json'), encoding='utf-8'))
+CATS = [('orch', 'Orchestra', 'Orchestral works'), ('band', 'Band', 'Music for band'),
+        ('chamber', 'Chamber', 'Chamber music'), ('vocal', 'Vocal and choral', 'Vocal and choral music'),
+        ('electro', 'Electroacoustic and multimedia', 'Electroacoustic and multimedia')]
+CAT_PDF = 'catalogue/Catalogue_of_works_Yeison_Buitrago.pdf'
+EXT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'
+
+
+def yt_id(u):
+    import urllib.parse as up
+    q = up.urlparse(u)
+    vid = up.parse_qs(q.query).get('v', [''])[0] if 'youtube.com' in q.netloc else q.path.strip('/')
+    t = up.parse_qs(q.query).get('t', [''])[0]
+    return vid, t
+
+
+def work_actions(w, i):
     acts = []
-    if w.get('sc'):
-        acts.append(f'<button class="mini" type="button" data-sc="{SC[w["sc"]]}" data-target="slot-{i}" aria-expanded="false"{" data-list" if w.get("lst") else ""}>{PLAY_S} Listen</button>')
-    if w.get('yt'):
-        acts.append(f'<a class="mini" href="#v-{w["yt"]}">Watch</a>')
-    if w.get('tour'):
-        acts.append(f'<a class="mini" href="events.html">Tour dates</a>')
-    new = '<span class="new">New</span>' if w.get('new') else ''
-    rows.append(f'''<li data-cat="{w["cat"]}"><div><h3><em>{e(w["t"])}</em>{new}</h3>{f'<p class="f">{e(w["f"])}</p>' if w["f"] else ''}</div>
-  <p class="p">{e(w["p"])}</p><div class="acts2">{"".join(acts)}</div><div class="slot embed" id="slot-{i}"></div></li>''')
+    for k, l in enumerate(w['links']):
+        u = l['u']
+        if l['k'] == 'audio':
+            if 'api.soundcloud.com' in u or u.startswith('https://soundcloud.com/'):
+                acts.append(f'<button class="mini" type="button" data-sc="{e(u)}" data-target="slot-{i}" aria-expanded="false"{" data-list" if l.get("list") else ""}>{PLAY_S} Listen</button>')
+            else:
+                acts.append(f'<a class="mini" href="{e(u)}" rel="noopener" target="_blank">Listen {EXT}</a>')
+        elif l['k'] == 'video':
+            if 'youtube.com' in u or 'youtu.be' in u:
+                vid, t = yt_id(u)
+                acts.append(f'<button class="mini" type="button" data-ytslot="{vid}" data-start="{e(t)}" data-target="slot-{i}" aria-expanded="false" aria-label="Watch {e(w["title"])}">{EYE} Watch</button>')
+            else:
+                acts.append(f'<a class="mini" href="{e(u)}" rel="noopener" target="_blank">Watch {EXT}</a>')
+        elif l['k'] == 'score' and w['score_public']:
+            acts.append(f'<a class="mini" href="{e(u)}" rel="noopener" target="_blank">Score {EXT}</a>')
+    if w['title'] == 'Cimarrones':
+        acts.append(f'<a class="mini" href="events.html">Tour dates {ARROW}</a>')
+    elif w['cat'] != 'arr' and not (w['score_public'] and any(l['k'] == 'score' for l in w['links'])):
+        acts.append(f'<a class="req" href="contact.html?work={up_quote(w["title"])}">Request score</a>')
+    return ''.join(acts)
+
+
+def up_quote(t):
+    import urllib.parse as up
+    return e(up.quote(t))
+
+
+def work_li(w, i):
+    meta = ' · '.join(x for x in [w['forces'], w['dur']] if x)
+    notes = ''.join(f'<li>{e(n)}</li>' for n in w['notes'])
+    feat = bool(w['desc'])
+    body = (f'<p class="ins">{e(w["instr"])}</p>' if w['instr'] and feat else '') + \
+           (f'<ul class="notes">{notes}</ul>' if notes else '') + \
+           (f'<p class="d">{e(w["desc"])}</p>' if feat else '')
+    return f'''<li class="{"feat" if feat else "cmp"}"><div class="hd"><h3><em>{e(w["title"])}</em> <span class="yr">{e(w["year"])}</span></h3><p class="f">{e(meta)}</p></div>
+  <div class="bd">{body}</div><div class="acts2">{work_actions(w, i)}</div><div class="slot embed" id="slot-{i}"></div></li>'''
+
+
+def catalogue(keys):
+    out, n = [], 0
+    for key, short, long in keys:
+        ws = [w for w in CAT if w['cat'] == key]
+        items = ''
+        for w in ws:
+            items += work_li(w, f'{key}-{n}'); n += 1
+        out.append(f'<section class="catgrp" data-grp="{key}" aria-labelledby="g-{key}"><h3 class="gh" id="g-{key}">{long} <span>{len(ws)}</span></h3><ul class="cat">{items}</ul></section>')
+    return ''.join(out)
+
+
+n_works = sum(1 for w in CAT if w['cat'] != 'arr')
+chips = f'<button class="chip" type="button" data-f="all" aria-pressed="true">All works <span>{n_works}</span></button>' + \
+        ''.join(f'<button class="chip" type="button" data-f="{k}" aria-pressed="false">{s} <span>{sum(1 for w in CAT if w["cat"] == k)}</span></button>' for k, s, _ in CATS)
+n_arr = sum(1 for w in CAT if w['cat'] == 'arr')
 
 works = f'''<section class="phero" aria-labelledby="w-h">
   <img src="img/a3.webp" alt="" width="1200" height="800">
   <div class="wrap" data-enter>
     <p class="kicker">Concert music</p>
     <h1 id="w-h">Works</h1>
-    <p class="lede">Orchestral, chamber, choral and solo music. Press Listen to hear a recording without leaving the page.</p>
+    <p class="lede">Orchestral, chamber, band, vocal and electroacoustic music, with recordings, videos and scores.</p>
   </div>
 </section>
 <section class="band" aria-labelledby="cat-h">
   <div class="wrap">
-    <h2 id="cat-h" style="margin-bottom:30px">Catalogue</h2>
-    <div class="filters" role="group" aria-label="Filter works">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">All works</button>
-      <button class="chip" type="button" data-f="orch" aria-pressed="false">Orchestra</button>
-      <button class="chip" type="button" data-f="ens" aria-pressed="false">Ensemble</button>
-      <button class="chip" type="button" data-f="voice" aria-pressed="false">With voice</button>
-      <button class="chip" type="button" data-f="solo" aria-pressed="false">Solo</button>
+    <div class="cathead">
+      <h2 id="cat-h">Catalogue</h2>
+      <a class="btn ghost" href="{CAT_PDF}" download>Download the catalogue (PDF) <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
     </div>
-    <ul class="cat">{''.join(rows)}</ul>
-    <p style="margin-top:30px"><a class="link" href="https://soundcloud.com/yeisonbuitrago" rel="noopener">All recordings on SoundCloud {ARROW}</a></p>
+    <p class="lede" style="margin:0 0 30px">{n_works} works from 2010 to today. Press Listen or Watch to play a recording here. Perusal scores of the other works are sent on request.</p>
+    <div class="filters" role="group" aria-label="Filter works">{chips}</div>
+    {catalogue(CATS)}
+    <a class="arrcard" href="arrangements.html"><span><b>Arrangements</b><span>{n_arr} arrangements for band and chamber ensembles, three of them winners of Best Arrangement at Colombia's National Band Competition.</span></span>{ARROW}</a>
   </div>
 </section>
 <section class="band glow" aria-labelledby="vid-h">
@@ -340,7 +380,18 @@ works = f'''<section class="phero" aria-labelledby="w-h">
     </div>
   </div>
 </section>'''
-page('works.html', 'Works', 'Catalogue of concert works by Yeison Buitrago Vargas: orchestral, chamber, choral and solo music, with recordings and concert videos.', works, og_img='img/a3.webp')
+page('works.html', 'Works', 'Complete catalogue of works by Yeison Buitrago Vargas: orchestral, band, chamber, vocal and electroacoustic music, with recordings, videos and scores.', works, og_img='img/a3.webp')
+
+arr_body = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,180px)" aria-labelledby="a-h">
+  <div class="wrap">
+    <p class="kicker"><a href="works.html" style="text-decoration:none">Works</a> / Arrangements</p>
+    <h1 id="a-h" style="font-size:clamp(46px,6vw,84px)">Arrangements</h1>
+    <p class="lede" style="margin-bottom:40px">Arrangements of Colombian and Latin American music for symphonic band, children's band and chamber ensembles. Three of them won Best Arrangement at Colombia's National Band Competition.</p>
+    {catalogue([('arr', 'Arrangements', 'Arrangements')])}
+    <p style="margin-top:34px"><a class="link" href="works.html">Back to the catalogue of works {ARROW}</a></p>
+  </div>
+</section>'''
+page('arrangements.html', 'Arrangements', 'Arrangements by Yeison Buitrago Vargas for symphonic band, children\'s band and chamber ensembles, including three Best Arrangement winners at Colombia\'s National Band Competition.', arr_body, og_img='img/a3.webp')
 
 # ---------- LIVE ----------
 def row(media, meta, title, text, acts=''):
@@ -563,7 +614,7 @@ page('contact.html', 'Contact', 'Contact Yeison Buitrago Vargas for commissions,
 # ---------- SEO files ----------
 with open(os.path.join(OUT, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            ''.join(f'  <url><loc>{DOMAIN}/{"" if p == "index.html" else p}</loc></url>\n' for p in ['index.html'] + [h for h, _ in NAV]) + '</urlset>\n')
+            ''.join(f'  <url><loc>{DOMAIN}/{"" if p == "index.html" else p}</loc></url>\n' for p in ['index.html'] + [h for h, _ in NAV] + ['arrangements.html']) + '</urlset>\n')
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
     f.write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
 print('built', sorted(os.listdir(OUT)))
