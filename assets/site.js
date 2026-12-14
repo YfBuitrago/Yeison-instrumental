@@ -73,8 +73,117 @@ $$('.wave[data-seed]').forEach((w, k) => {
     bars += `<rect x="${(i * (W + G)).toFixed(1)}" y="${((H - bh) / 2).toFixed(1)}" width="${W}" height="${bh.toFixed(1)}" rx="1.1"/>`;
   }
   const VW = N * (W + G) - G, id = 'wg' + k;
-  w.innerHTML = `<svg viewBox="0 0 ${VW.toFixed(1)} ${H}" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#8e1b2e"/><stop offset=".6" stop-color="#c2405a"/><stop offset="1" stop-color="#e8a6b1"/></linearGradient></defs><g class="base">${bars}</g><g class="lit" fill="url(#${id})">${bars}</g></svg>`;
+  w.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 ${VW.toFixed(1)} ${H}" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#8e1b2e"/><stop offset=".6" stop-color="#c2405a"/><stop offset="1" stop-color="#e8a6b1"/></linearGradient></defs><g class="base">${bars}</g><g class="lit" fill="url(#${id})">${bars}</g></svg>`);
 });
+
+// Listen now: the recording plays on its own waveform.
+// The SoundCloud widget loads only on the first press and stays out of sight;
+// if a browser will not start it (some iPhones), the visible player appears instead.
+{
+  const rows = $$('.trk');
+  let apiP = null, cur = null;
+  const api = () => apiP || (apiP = new Promise((ok, no) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://w.soundcloud.com/player/api.js';
+    sc.onload = () => ok(window.SC); sc.onerror = no;
+    document.head.append(sc);
+  }));
+  const mmss = ms => { const t = Math.max(0, Math.round(ms / 1000)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  const st = new Map();
+  const S = r => st.get(r) || st.set(r, { w: null, dur: 0, pos: 0, seek: null, timer: 0 }).get(r);
+
+  const paint = r => {
+    const s = S(r), f = s.dur ? s.pos / s.dur : 0;
+    r.style.setProperty('--p', (f * 100).toFixed(2) + '%');
+    if (s.pos > 0) r.classList.add('played');
+    r.querySelector('.tm b').textContent = mmss(s.pos);
+    r.querySelector('.tm span').textContent = s.dur ? mmss(s.dur) : '';
+    const wv = r.querySelector('.wave');
+    wv.setAttribute('aria-valuenow', Math.round(f * 100));
+    wv.setAttribute('aria-valuetext', mmss(s.pos) + (s.dur ? ' of ' + mmss(s.dur) : ''));
+  };
+  const setPlaying = (r, on) => {
+    r.classList.toggle('playing', on);
+    r.classList.remove('loading');
+    const b = r.querySelector('.dot');
+    b.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + b.dataset.label);
+    if (on) clearTimeout(S(r).timer);
+  };
+  const fallback = r => {
+    const box = r.querySelector('.embed');
+    if (box.classList.contains('show')) return;
+    r.classList.remove('loading');
+    box.classList.add('show');
+    box.insertAdjacentHTML('afterbegin', '<p class="fb">Press play in the player below.</p>');
+  };
+  const activate = r => {
+    if (cur && cur !== r) {
+      const o = S(cur); if (o.w) o.w.pause();
+      setPlaying(cur, false);
+    }
+    rows.forEach(x => x.classList.toggle('on', x === r));
+    cur = r;
+    r.querySelector('.wave').tabIndex = 0;
+  };
+  const start = async (r, seekTo) => {
+    activate(r);
+    const s = S(r);
+    if (seekTo != null) s.seek = seekTo;
+    if (s.w) { s.w.play(); return; }
+    r.classList.add('loading');
+    const f = document.createElement('iframe');
+    f.title = 'SoundCloud player: ' + r.querySelector('.dot').dataset.label;
+    f.allow = 'autoplay; encrypted-media';
+    f.src = SC(r.dataset.track, true);
+    r.querySelector('.embed').append(f);
+    s.timer = setTimeout(() => { if (!r.classList.contains('playing')) fallback(r); }, 6000);
+    let SCapi;
+    try { SCapi = await api(); } catch (e) { fallback(r); return; }
+    const w = SCapi.Widget(f); s.w = w;
+    const E = SCapi.Widget.Events;
+    w.bind(E.READY, () => { w.getDuration(d => { s.dur = d; paint(r); }); if (cur === r) w.play(); });
+    w.bind(E.PLAY, () => {
+      if (cur !== r) { w.pause(); return; }
+      setPlaying(r, true);
+      w.getDuration(d => { s.dur = d; paint(r); });
+      if (s.seek != null && s.dur) { w.seekTo(s.seek * s.dur); s.seek = null; }
+      if (r.hasAttribute('data-list')) w.getCurrentSound(snd => { if (snd) r.querySelector('.ff').textContent = snd.title; });
+    });
+    w.bind(E.PLAY_PROGRESS, p => {
+      s.pos = p.currentPosition;
+      if (s.seek != null && s.dur) { w.seekTo(s.seek * s.dur); s.seek = null; }
+      paint(r);
+    });
+    w.bind(E.PAUSE, () => setPlaying(r, false));
+    w.bind(E.FINISH, () => { if (!r.hasAttribute('data-list')) { setPlaying(r, false); s.pos = 0; paint(r); } });
+  };
+  const toggle = r => {
+    const s = S(r);
+    if (cur === r && s.w && r.classList.contains('playing')) { s.w.pause(); return; }
+    start(r);
+  };
+  const frac = (wv, x) => { const b = wv.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - b.left) / b.width)); };
+  rows.forEach(r => {
+    const wv = r.querySelector('.wave');
+    r.querySelector('.dot').addEventListener('click', e => { e.stopPropagation(); toggle(r); });
+    r.addEventListener('click', e => { if (!e.target.closest('.wave, .embed, a')) toggle(r); });
+    wv.addEventListener('pointermove', e => wv.style.setProperty('--h', (frac(wv, e.clientX) * 100).toFixed(1) + '%'));
+    wv.addEventListener('click', e => {
+      const f = frac(wv, e.clientX), s = S(r);
+      if (cur === r && s.w && s.dur) { s.w.seekTo(f * s.dur); s.pos = f * s.dur; paint(r); if (!r.classList.contains('playing')) s.w.play(); }
+      else start(r, f);
+    });
+    wv.addEventListener('keydown', e => {
+      const s = S(r); if (!s.w || !s.dur) return;
+      const step = { ArrowRight: 5000, ArrowLeft: -5000, PageUp: 30000, PageDown: -30000 }[e.key];
+      if (e.key === 'Home' || e.key === 'End' || step) {
+        e.preventDefault();
+        s.pos = e.key === 'Home' ? 0 : e.key === 'End' ? s.dur - 1000 : Math.min(s.dur, Math.max(0, s.pos + step));
+        s.w.seekTo(s.pos); paint(r);
+      }
+    });
+  });
+}
 
 // Catalogue filters
 const chips = $$('.chip');

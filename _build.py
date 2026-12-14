@@ -193,12 +193,14 @@ def track(title, forces, key, lst=False):
 PAUSE_I = '<svg class="pause" width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'
 
 def wrow(i, title, forces, key, lst=False):
+    """A recording that plays on its own waveform (SoundCloud widget, loaded on the first press)."""
     lattr = ' data-list' if lst else ''
-    return f'''<li><button class="wrow" type="button" data-sc="{SC[key]}" data-target="wv-{i}" aria-expanded="false"{lattr}>
-  <span class="dot"><svg class="play-i" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>{PAUSE_I}</span>
-  <span><span class="tt">{e(title)}</span><span class="ff">{e(forces)}</span></span>
-  <span class="wave" data-seed="{e(title)}" aria-hidden="true"></span>
-  <span class="src">SoundCloud</span></button><div class="embed" id="wv-{i}"></div></li>'''
+    return f'''<li class="trk" data-track="{SC[key]}"{lattr}>
+  <button class="dot" type="button" aria-label="Play {e(title)}" data-label="{e(title)}"><svg class="play-i" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>{PAUSE_I}<span class="spin" aria-hidden="true"></span></button>
+  <div class="ti"><span class="tt">{e(title)}</span><span class="ff" data-ff="{e(forces)}">{e(forces)}</span></div>
+  <div class="wave" data-seed="{e(title)}" role="slider" tabindex="-1" aria-label="Position in {e(title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00"><i class="hov" aria-hidden="true"></i></div>
+  <span class="tm" aria-hidden="true"><b>0:00</b><span></span><em>SoundCloud</em></span>
+  <div class="embed" id="wv-{i}"></div></li>'''
 
 
 def vid(yid, title, text, img=None):
