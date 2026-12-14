@@ -274,8 +274,8 @@ page('index.html', 'Yeison Buitrago Vargas, composer, conductor and educator',
 # ---------- WORKS ----------
 # Full catalogue, taken from the catalogue PDF (_data/catalogue.json).
 CAT = json.load(open(os.path.join(OUT, '_data', 'catalogue.json'), encoding='utf-8'))
-CATS = [('orch', 'Orchestra', 'Orchestral works'), ('band', 'Band', 'Music for band'),
-        ('chamber', 'Chamber', 'Chamber music'), ('vocal', 'Vocal and choral', 'Vocal and choral music'),
+CATS = [('orch', 'Orchestra', 'Orchestral works'), ('chamber', 'Chamber', 'Chamber music'),
+        ('band', 'Band', 'Music for band'), ('vocal', 'Vocal and choral', 'Vocal and choral music'),
         ('electro', 'Electroacoustic and multimedia', 'Electroacoustic and multimedia')]
 CAT_PDF = 'catalogue/Catalogue_of_works_Yeison_Buitrago.pdf'
 EXT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
