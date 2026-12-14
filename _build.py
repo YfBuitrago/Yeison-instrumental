@@ -473,7 +473,7 @@ page('arrangements.html', 'Arrangements', 'Arrangements by Yeison Buitrago Varga
 
 # ---------- LIVE ----------
 def row(media, meta, title, text, acts=''):
-    return f'<article class="row"><div class="media">{media}</div><div><p class="meta">{meta}</p><h2 style="font-size:clamp(32px,3.8vw,48px)">{e(title)}</h2><p>{e(text)}</p>{acts}</div></article>'
+    return f'<article class="row"><div class="media">{media}</div><div class="tx"><p class="meta">{meta}</p><h2 style="font-size:clamp(32px,3.8vw,48px)">{e(title)}</h2><p>{e(text)}</p>{acts}</div></article>'
 
 def vbox(yid, title):
     return f'<div class="vbox"><button type="button" data-yt="{yid}" aria-label="Play video: {e(title)}"><img src="img/yt/{yid}.webp" alt="" loading="lazy" width="960" height="540"><span class="pb">{PLAY}</span><span class="note">Plays from YouTube</span></button></div>'

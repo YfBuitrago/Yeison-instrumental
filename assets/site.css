@@ -462,3 +462,13 @@ h2.sm{font-size:clamp(28px,3vw,38px);margin-bottom:22px}
 .trk .wave{grid-column:1/-1;grid-row:2;height:34px}
 .trk .tm{grid-column:3;grid-row:1;font-size:14px}
 }
+
+/* Live & projects, phones and tablets: place, date and title come before the video */
+@media(max-width:980px){
+.row{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.row .tx{display:contents}
+.row .meta{order:-2}
+.row h2{order:-1;margin-bottom:22px}
+.row .media{order:0}
+.row .tx>:not(.meta):not(h2){order:1}
+}
