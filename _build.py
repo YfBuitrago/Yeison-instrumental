@@ -255,7 +255,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
       <p class="kicker">About</p>
       <h2 id="about-h" style="margin-bottom:26px">Texture, energy and the stories behind the music</h2>
       <p>Yeison Buitrago is a Colombian composer, conductor, and music educator based in Vienna. His catalogue spans orchestral, chamber, and ensemble music as well as works with live electronics, music for film, and multimedia projects.</p>
-      <p>His music has been performed in Austria, Germany, Spain, Argentina, the Dominican Republic, and Colombia, and has received multiple national and international awards.</p>
+      <p>His music has been performed in nine countries across Europe and the Americas. Recent recognitions include the KlangBildKlang competition, with a premiere at the Wiener Konzerthaus (2024), Austria's Start-Stipendium für Musik (2025) and the National Composition Prize of the Orquesta Sinfónica Nacional de Colombia (2023).</p>
       <p style="margin-top:26px"><a class="link" href="bio.html">Read the full biography {ARROW}</a></p>
     </div>
   </div>
@@ -454,6 +454,35 @@ events = f'''<section class="phero" aria-labelledby="e-h">
 page('events.html', 'Events', 'Upcoming concerts: Cimarrones on tour with the Filarmónica Joven de Colombia in Dortmund, Cologne, Vienna, Hamburg, Paris, Madrid, Barcelona and more, February and March 2027.', events, ev_ld, og_img='img/a9.webp')
 
 # ---------- BIO ----------
+HIGHLIGHTS = [
+    ('2027', 'Commission', 'Cimarrones',
+     'For the Filarmónica Joven de Colombia and the Fundación Bolívar Davivienda. European tour with concerts at the Elbphilharmonie Hamburg, the Wiener Konzerthaus and the Philharmonie de Paris, among other venues.',
+     ('events.html', 'See the tour dates')),
+    ('2025', 'Grant', 'Start-Stipendium für Musik',
+     'Awarded by the Austrian Federal Ministry for Arts and Culture.', None),
+    ('2024', 'KlangBildKlang winner', 'Das grüne Wunder',
+     'Premiered at the Wiener Konzerthaus. The Filarmónica Joven de Colombia later performed it on its 2026 Colisionantes tour.', None),
+    ('2023', 'National Composition Prize', 'Obertura concertante',
+     'Awarded by the Orquesta Sinfónica Nacional de Colombia. Set piece of the country\'s first National Conducting Competition.', None),
+]
+AWARDS = [
+    ('2026', 'Selected', 'aNOther Festival, Vienna'),
+    ('2026', 'Performance', 'Das grüne Wunder on the Colisionantes tour of the Filarmónica Joven de Colombia'),
+    ('2025', 'Grant', 'Start-Stipendium für Musik, Austrian Federal Ministry for Arts and Culture'),
+    ('2025', 'Winner', 'Planet Zauberflöte project competition, NEST Wien'),
+    ('2024', 'Winner', 'KlangBildKlang competition, with the premiere of Das grüne Wunder at the Wiener Konzerthaus'),
+    ('2023', 'First prize', 'National Composition Prize, Orquesta Sinfónica Nacional de Colombia, for Obertura concertante'),
+    ('2021', 'Prize', 'Bogotá Composition Prize'),
+    ('2021', 'Prize', 'International composition competition, Franz Schubert Konservatorium, Vienna'),
+    ('3×', 'Best Arrangement', 'National Band Competition, Colombia'),
+    ('', 'Support', 'Ernst von Siemens Music Foundation'),
+]
+COUNTRIES = ['Austria', 'Germany', 'Switzerland', 'Spain', 'Hungary', 'Czech Republic', 'Argentina', 'Dominican Republic', 'Colombia']
+
+hl = ''.join(f'''<article class="hl"><span class="yr">{y}</span><p class="what">{e(what)}</p><h3>{e(t)}</h3><p>{e(txt)}</p>{f'<a class="link" href="{l[0]}">{l[1]} {ARROW}</a>' if l else ''}</article>''' for y, what, t, txt, l in HIGHLIGHTS)
+aw = ''.join(f'<li><span class="y">{e(y)}</span><span class="k">{e(k)}</span><span class="t">{e(t)}</span></li>' for y, k, t in AWARDS)
+ctry = ''.join(f'<li>{c}</li>' for c in COUNTRIES)
+
 bio = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,180px)" aria-labelledby="b-h">
   <div class="wrap bio">
     <div class="pic"><img src="img/portrait.webp" alt="Portrait of Yeison Buitrago Vargas" width="1200" height="1800"></div>
@@ -462,15 +491,41 @@ bio = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,180px)"
       <h1 id="b-h" style="font-size:clamp(46px,6vw,84px);margin-bottom:30px">Yeison Buitrago Vargas</h1>
       <p class="big">Yeison Buitrago is a Colombian composer, conductor, and music educator based in Vienna.</p>
       <p>His catalogue spans orchestral, chamber, and ensemble music as well as works with live electronics, music for film, and multimedia projects. At the core of his writing are three recurring concerns: texture as musical substance, energy as a structural force, and the dialogue between music and extra-musical ideas, from nature and memory to history and social experience. Drawing on sources as diverse as spectromorphological thinking, the energetic conception of musical form, and the rhythms and colors of Latin American music, he builds a personal language in which acoustic and electronic sound, tradition and experimentation, meet on equal terms.</p>
-      <p>His music has been performed in Austria, Germany, Spain, Argentina, the Dominican Republic, and Colombia, and has received multiple national and international awards. As a conductor, he brings the same attention to color, gesture, and structure that shapes his writing.</p>
+      <p>As a conductor, he brings the same attention to color, gesture, and structure that shapes his writing.</p>
       <p>Alongside his concert work, Yeison explores electroacoustic and experimental music, approaching sound as a narrative and dramaturgical element. A recurring thread in his practice is the search for new concert formats: projects that bring together music, visuals, space, and theatrical elements to create performances that are accessible and engaging for diverse audiences.</p>
       <p>Teaching has been part of his path from the start. Before moving to Vienna, he taught music in Colombia, and music education remains an essential part of how he understands his role as a musician.</p>
       <p>Yeison holds a Master's degree (Mag. art.) in Composition and Music Theory from the University of Music and Performing Arts Vienna (mdw) and a Bachelor's degree in Composition (summa cum laude) from the National University of Colombia. At mdw, he works as a student assistant and project manager, organizing recording sessions and concerts and contributing to artistic production.</p>
       <p>His work is driven by a commitment to creating meaningful musical experiences that connect tradition and experimentation, and resonate with audiences in and beyond the concert hall.</p>
+    </div>
+  </div>
+</section>
+<section class="band hl-band" aria-labelledby="hl-h">
+  <div class="wrap">
+    <p class="kicker">Highlights</p>
+    <h2 id="hl-h">Recent milestones</h2>
+    <div class="hls">{hl}</div>
+  </div>
+</section>
+<section class="band" aria-labelledby="aw-h">
+  <div class="wrap aw-grid">
+    <div>
+      <p class="kicker">Recognition</p>
+      <h2 id="aw-h">Awards, grants and selections</h2>
+    </div>
+    <ol class="awards">{aw}</ol>
+  </div>
+</section>
+<section class="band strip" aria-labelledby="pf-h">
+  <div class="wrap strip-grid">
+    <div>
+      <h2 id="pf-h" class="sm">Performed in nine countries</h2>
+      <ul class="ctry">{ctry}</ul>
+    </div>
+    <div>
+      <h2 class="sm">Education</h2>
       <div class="facts">
         <div><b>Mag. art. Composition and Music Theory</b><span>University of Music and Performing Arts Vienna (mdw)</span></div>
         <div><b>Bachelor in Composition, summa cum laude</b><span>National University of Colombia</span></div>
-        <div><b>Performed in six countries</b><span>Austria, Germany, Spain, Argentina, Dominican Republic, Colombia</span></div>
       </div>
     </div>
   </div>
