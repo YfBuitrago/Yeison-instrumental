@@ -12,7 +12,8 @@
   ],
   "desc": "An overture on the resistance of the cimarrones, the escaped enslaved Africans of colonial Colombia, with Benkos Biohó as its emblematic figure. Drawing on Colombian traditional music, it has the character of an opening fanfare: compact ideas and great energy.",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "orch",
@@ -22,8 +23,7 @@
   "dur": "ca. 11'00\"",
   "instr": "2, 2, 2, 2 / 2 Hn., 2 Tpt. / Timp. / SATB choir / Strings",
   "notes": [
-   "Start-Stipendium für Musik (BMKÖS, Austria)",
-   "Premiere: Ehrbarsaal, Vienna, Ehrphilharmonie Wien"
+   "Start-Stipendium für Musik (BMKÖS, Austria)"
   ],
   "desc": "A suite in three movements inspired by poems by the Colombian writer Wiñay Mallki (Fredy Chikangana), whose work explores humanity's relationship with nature and with water as a bearer of memory, history and hope. The movements lead from contemplation and introspection to a ritual act with Andean roots that evokes the identity and resistance of the Yanakuna people.",
   "links": [
@@ -40,7 +40,13 @@
     "u": "https://www.youtube.com/watch?v=sFlo7YuvIF8"
    }
   ],
-  "score_public": true
+  "score_public": true,
+  "perf": [
+   [
+    "Premiere",
+    "Ehrphilharmonie Wien, conducted by Andrea Götsch. Ehrbar Saal, Vienna, 19 April 2026"
+   ]
+  ]
  },
  {
   "cat": "orch",
@@ -51,8 +57,7 @@
   "instr": "3, 3, 3, 3 / 4, 3, 3, 1 / Harp, Timp. + 3 Perc. / Strings",
   "notes": [
    "Winner of the KlangBildKlang competition",
-   "Premiere: Wiener Konzerthaus",
-   "“Colisionantes” tour, Filarmónica Joven de Colombia, 2026"
+   "Premiere: Wiener Konzerthaus"
   ],
   "desc": "An orchestral metamorphosis of nature: from seed to forest. The music unfolds from fragile, isolated timbres through suspended sound planes into a dense polyphonic web. At the climax, contrasting motifs intertwine in a kaleidoscopic ecosystem of orchestral colour.",
   "links": [
@@ -69,7 +74,13 @@
     "u": "https://drive.google.com/file/d/1zdbP0-UKFHtnFge0a7ZlL4W3lXScLiin/view?usp=share_link"
    }
   ],
-  "score_public": true
+  "score_public": true,
+  "perf": [
+   [
+    "Tour",
+    "Filarmónica Joven de Colombia, conducted by Paolo Bortolameolli. Colisionantes tour of Colombia, August 2026"
+   ]
+  ]
  },
  {
   "cat": "orch",
@@ -97,7 +108,13 @@
     "u": "https://drive.google.com/drive/folders/1vZFsUfU3X_5OVxc6XTlt7FpTdLuO4wh7?usp=share_link"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": [
+   [
+    "Performance",
+    "EAFIT Symphony Orchestra, conducted by Daniel Ruda Blanco. Festival MedeSax, Medellín, July 2026"
+   ]
+  ]
  },
  {
   "cat": "orch",
@@ -111,7 +128,8 @@
   ],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "orch",
@@ -128,7 +146,8 @@
     "u": "https://on.soundcloud.com/eymyv"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "orch",
@@ -151,7 +170,8 @@
     "u": "https://drive.google.com/file/d/1qtveq5ZQm8JSgpYe7mcM4YZG7m67EBU3/view?usp=share_link"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "orch",
@@ -172,7 +192,13 @@
     "u": "https://drive.google.com/file/d/1twVS4dKNtfEtkeKFR7P0K0w5-AvhaHlf/view?usp=share_link"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": [
+   [
+    "Performance",
+    "Auditorio Fabio Lozano, Bogotá"
+   ]
+  ]
  },
  {
   "cat": "orch",
@@ -193,7 +219,8 @@
     "u": "https://drive.google.com/file/d/1tDIkiAiVK4NecMNrnMIST34X7oDP9Vyf/view?usp=share_link"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "orch",
@@ -217,7 +244,8 @@
     "u": "https://drive.google.com/file/d/1ZfvLOedq_DkIB5yfdbIKtlzEa4fziIfG/view?usp=sharing"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "orch",
@@ -234,7 +262,8 @@
     "u": "https://www.youtube.com/watch?v=MD8IAQzaY94"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -251,7 +280,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/con-la-luna-en-la-ventana-banda-sinfonica"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -268,7 +298,8 @@
     "u": "https://on.soundcloud.com/efjry"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -285,7 +316,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/del-abrigo-y-la-luz-windorchestra"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -302,7 +334,8 @@
     "u": "https://on.soundcloud.com/i9YyK"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -319,7 +352,8 @@
     "u": "https://www.youtube.com/watch?v=6ws8d0J5iAY"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -338,7 +372,8 @@
     "u": "https://www.youtube.com/watch?v=_9ii3K6o3hY"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -355,7 +390,8 @@
     "u": "https://www.youtube.com/watch?v=DfXhzop0UZs"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -367,7 +403,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "band",
@@ -379,7 +416,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -394,7 +432,8 @@
   ],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -403,17 +442,25 @@
   "forces": "Miniature for 12 violins",
   "dur": "ca. 2'00\"",
   "instr": "",
-  "notes": [
-   "Premiere: Suena Festival, Vienna, May 2026"
-  ],
+  "notes": [],
   "desc": "Twelve violins surround the audience in darkness. Each part follows a synchronised timer and unfolds a web of layered harmonics, bow effects and gradual crossfades: space, time and timbre replace the traditional time of the score.",
   "links": [
    {
     "k": "video",
     "u": "https://www.youtube.com/watch?v=h-Kncfiw7ho"
+   },
+   {
+    "k": "score",
+    "u": "https://drive.google.com/file/d/1p4hZStw0J-IeTnYSmoG5Mlyg0BEp4F-9/view?usp=share_link"
    }
   ],
-  "score_public": true
+  "score_public": true,
+  "perf": [
+   [
+    "Premiere",
+    "Ensemble Konstellationen, conducted by Jaime Wolfson. Suena Festival, Klangtheater, mdw Vienna, 8 May 2026"
+   ]
+  ]
  },
  {
   "cat": "chamber",
@@ -431,7 +478,8 @@
     "list": true
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -450,7 +498,13 @@
     "u": "https://api.soundcloud.com/tracks/2242268663?secret_token=s-PLZ3hX7qYHT"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": [
+   [
+    "Performance",
+    "Joseph Haydn Saal, University of Music and Performing Arts Vienna, January 2025"
+   ]
+  ]
  },
  {
   "cat": "chamber",
@@ -467,7 +521,8 @@
     "u": "https://api.soundcloud.com/tracks/1871643324?secret_token=s-xu1m3XLWxNl"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -479,7 +534,8 @@
   "notes": [],
   "desc": "Three miniatures exploring the tension of the duo: «Intrada», an energetic dialogue; «Ecos olvidados», timbre and layering; «Remate», rhythmic play influenced by Latin American popular music.",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -500,7 +556,8 @@
     "u": "https://api.soundcloud.com/tracks/1429591327"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -512,7 +569,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -531,7 +589,8 @@
     "u": "https://www.youtube.com/watch?v=S7BiKmS0pyQ"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -548,7 +607,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/3-miniaturen-fur-schlagwerk-quartett"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -560,7 +620,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -581,7 +642,13 @@
     "u": "https://www.youtube.com/watch?v=vFrbo3OHrfU"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": [
+   [
+    "Performance",
+    "Robert Schumann Hochschule Düsseldorf"
+   ]
+  ]
  },
  {
   "cat": "chamber",
@@ -598,7 +665,8 @@
     "u": "https://youtu.be/cVq5iML4Xt4?si=q3LGnjvYxyvHwntr&t=1173"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -615,7 +683,8 @@
     "u": "https://youtu.be/CGerkLLUNSE?si=2p46mOZzDSyPvd8H&t=466"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -632,7 +701,8 @@
     "u": "https://www.youtube.com/watch?v=IA3gNLobTDo"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -644,7 +714,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -661,7 +732,8 @@
     "u": "https://www.youtube.com/watch?v=4y25Kw6fD8g"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -673,7 +745,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -690,7 +763,8 @@
     "u": "https://www.youtube.com/watch?v=FE7Eu6HB7qs"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -702,7 +776,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -714,7 +789,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -731,7 +807,8 @@
     "u": "https://www.youtube.com/watch?v=ZZosSFJ-ZBY"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -748,7 +825,8 @@
     "u": "https://www.youtube.com/watch?v=6yBM7vFel-E"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -760,7 +838,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "chamber",
@@ -772,7 +851,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "vocal",
@@ -791,7 +871,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/das-haus-und-das-feuer-fur-rezitation-undensemble"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "vocal",
@@ -808,7 +889,8 @@
     "u": "https://www.youtube.com/watch?v=4oP6ZMXicUc"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "vocal",
@@ -825,7 +907,8 @@
     "u": "https://youtu.be/5YseKR76luk"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "vocal",
@@ -842,7 +925,8 @@
     "u": "https://youtu.be/aYPnaVTpWZA"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "electro",
@@ -854,7 +938,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "electro",
@@ -864,11 +949,17 @@
   "dur": "",
   "instr": "",
   "notes": [
-   "Co-composed with Chezara"
+   "Co-composed with Doina-Cezara Procopciuc"
   ],
   "desc": "A work about media overload. The piano stands for the person who consumes overwhelming amounts of video every day: footage taken from YouTube and social media is processed with FFT analysis, converted into MIDI data and played by the player piano, until it collapses.",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": [
+   [
+    "Premiere",
+    "Zürcher Hochschule der Künste (ZHdK), Zurich, 8 May 2026"
+   ]
+  ]
  },
  {
   "cat": "electro",
@@ -888,7 +979,8 @@
     "u": "https://youtu.be/FP4L63chdyY"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "electro",
@@ -905,7 +997,8 @@
     "u": "https://www.youtube.com/watch?v=3_AofqTX6IA"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "electro",
@@ -922,7 +1015,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/quasi-cristalli"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "electro",
@@ -939,7 +1033,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/paubacion"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "electro",
@@ -956,7 +1051,8 @@
     "u": "https://soundcloud.com/yeisonbuitrago/sobrevolando-el-subconsciente"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -970,7 +1066,8 @@
   ],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -989,7 +1086,8 @@
     "u": "https://www.facebook.com/100009690487759/videos/292599756908892"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1008,7 +1106,8 @@
     "u": "https://www.youtube.com/watch?v=A4XfRi8ZHJ0"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1025,7 +1124,8 @@
     "u": "https://youtu.be/j1s5ZA0W4Oo?si=k-9HJcCN56zu85Uu&t=263"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1042,7 +1142,8 @@
     "u": "https://www.youtube.com/watch?v=JqiN33Dsynk"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1059,7 +1160,8 @@
     "u": "https://www.youtube.com/watch?v=3A-dePCkd14"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1076,7 +1178,8 @@
     "u": "https://www.youtube.com/watch?v=ZUcRBk7ttP4"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1093,7 +1196,8 @@
     "u": "https://www.youtube.com/watch?v=D8uz_Z2Qi6I"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1110,7 +1214,8 @@
     "u": "https://www.youtube.com/watch?app=desktop&v=gdlPomjDPbY"
    }
   ],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1122,7 +1227,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1134,7 +1240,8 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  },
  {
   "cat": "arr",
@@ -1146,6 +1253,7 @@
   "notes": [],
   "desc": "",
   "links": [],
-  "score_public": false
+  "score_public": false,
+  "perf": []
  }
 ]

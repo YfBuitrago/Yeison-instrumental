@@ -325,6 +325,7 @@ def work_li(w, i):
     feat = bool(w['desc'])
     body = (f'<p class="ins">{e(w["instr"])}</p>' if w['instr'] and feat else '') + \
            (f'<ul class="notes">{notes}</ul>' if notes else '') + \
+           (f'<ul class="perf">{"".join(f"<li><b>{e(k)}</b>{e(t)}</li>" for k, t in w.get("perf", []))}</ul>' if w.get('perf') else '') + \
            (f'<p class="d">{e(w["desc"])}</p>' if feat else '')
     return f'''<li class="{"feat" if feat else "cmp"}"><div class="hd"><h3><em>{e(w["title"])}</em> <span class="yr">{e(w["year"])}</span></h3><p class="f">{e(meta)}</p></div>
   <div class="bd">{body}</div><div class="acts2">{work_actions(w, i)}</div><div class="slot embed" id="slot-{i}"></div></li>'''
