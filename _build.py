@@ -450,11 +450,14 @@ works = f'''<section class="phero" aria-labelledby="w-h">
     <h2 id="vid-h">Watch</h2>
     <div class="vids" style="margin-top:44px">
       {vid('sFlo7YuvIF8', 'Memorias de los espíritus del agua', 'Ehrphilharmonie Wien, Ehrbar Saal, 2026')}
+      {vid('mZysn36KGlA', 'Das grüne Wunder', 'For orchestra, Wiener Konzerthaus')}
+      {vid('66taEZgO-TY', 'Inaudita Tempora', 'Joseph Haydn Saal, Vienna, 2025')}
       {vid('h-Kncfiw7ho', 'Die Hyaden', 'Live audio with scrolling score. Ensemble Konstellationen')}
       {vid('FP4L63chdyY', 'Amazonía Sonora', 'Live at aNOther Festival, Klangtheater, mdw Vienna')}
       {vid('W318MInAsiA', 'Im Stillen Suchen', 'Second movement')}
       {vid('vFrbo3OHrfU', 'Memoria del Extravío', 'Robert Schumann Hochschule Düsseldorf')}
       {vid('4IAwv5u4Vc0', 'Vislumbrando la Llanura', 'Auditorio Fabio Lozano, Bogotá')}
+      {vid('-bx35iN0rEw', 'Scrollapse', 'Piano automaton, live video and electronics. ZHdK Zurich, 2026')}
     </div>
   </div>
 </section>'''
@@ -492,10 +495,10 @@ live = f'''<section class="phero" aria-labelledby="l-h">
 <section class="band" aria-label="Projects">
   <div class="wrap rows">
     {row(vbox('FP4L63chdyY', 'Amazonía Sonora'), 'aNOther Festival, Vienna, March 2026', 'Amazonía Sonora', 'A live performance at the Klangtheater of the University of Music and Performing Arts Vienna.')}
-    {row('<img src="img/a12.webp" alt="An orchestra rehearsal, with the score of Das grüne Wunder on a music stand" loading="lazy" width="1200" height="675">', 'Wiener Konzerthaus, June 2024', 'Das grüne Wunder', 'Premiered at the Wiener Konzerthaus and taken on a national tour of Colombia in August 2026 by the Youth Philharmonic of Colombia under Paolo Bortolameolli.', listen_btn('dgw'))}
+    {row(vbox('mZysn36KGlA', 'Das grüne Wunder'), 'Wiener Konzerthaus, June 2024', 'Das grüne Wunder', 'Premiered at the Wiener Konzerthaus and taken on a national tour of Colombia in August 2026 by the Youth Philharmonic of Colombia under Paolo Bortolameolli.', listen_btn('dgw'))}
     {row(vbox('sFlo7YuvIF8', 'Memorias de los espíritus del agua'), 'Ehrbar Saal, Vienna, April 2026', 'Memorias de los espíritus del agua', 'Erinnerungen der Wassergeister, for chamber orchestra and choir, on texts by Wiñay Mallki (Fredy Chikangana) from Espíritu de pájaro en pozos del ensueño. Ehrphilharmonie Wien, conducted by Andrea Götsch.')}
-    {row('<div class="plain wineband"><span>Scrollapse</span></div>', 'ZHdK Zurich, May 2026', 'Scrollapse', 'A piece for piano automaton, live video and live electronics, conceived and composed with Doina-Cezara Procopciuc and premiered at the Zürcher Hochschule der Künste.')}
-    {row('<img src="img/a9.webp" alt="An orchestra in a hall lit in blue, with abstract graphics projected above the stage" loading="lazy" width="1200" height="675">', 'Joseph Haydn Saal, Vienna, January 2025', 'Inaudita Tempora', 'A live performance at the University of Music and Performing Arts Vienna.', listen_btn('inaudita'))}
+    {row(vbox('-bx35iN0rEw', 'Scrollapse'), 'ZHdK Zurich, May 2026', 'Scrollapse', 'A piece for piano automaton, live video and live electronics, conceived and composed with Doina-Cezara Procopciuc and premiered at the Zürcher Hochschule der Künste.')}
+    {row(vbox('66taEZgO-TY', 'Inaudita Tempora'), 'Joseph Haydn Saal, Vienna, January 2025', 'Inaudita Tempora', 'A live performance at the University of Music and Performing Arts Vienna.', listen_btn('inaudita'))}
     {row(vbox('vFrbo3OHrfU', 'Memoria del Extravío'), 'Düsseldorf, Germany', 'Memoria del Extravío', 'Performed at the Robert Schumann Hochschule Düsseldorf.')}
     {row(vbox('4IAwv5u4Vc0', 'Vislumbrando la Llanura'), 'Bogotá, Colombia', 'Vislumbrando la Llanura', 'Performed at the Auditorio Fabio Lozano in Bogotá.')}
   </div>

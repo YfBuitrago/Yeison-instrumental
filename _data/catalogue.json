@@ -63,7 +63,7 @@
    },
    {
     "k": "video",
-    "u": "https://www-ccv.adobe.io/v1/player/ccv/3yaBs6LDczs/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View"
+    "u": "https://youtu.be/mZysn36KGlA"
    },
    {
     "k": "score",
@@ -491,6 +491,10 @@
    {
     "k": "audio",
     "u": "https://api.soundcloud.com/tracks/2242268663?secret_token=s-PLZ3hX7qYHT"
+   },
+   {
+    "k": "video",
+    "u": "https://youtu.be/66taEZgO-TY"
    }
   ],
   "score_public": false,
@@ -947,7 +951,12 @@
    "Co-composed with Doina-Cezara Procopciuc"
   ],
   "desc": "A work about media overload. The piano stands for the person who consumes overwhelming amounts of video every day: footage taken from YouTube and social media is processed with FFT analysis, converted into MIDI data and played by the player piano, until it collapses.",
-  "links": [],
+  "links": [
+   {
+    "k": "video",
+    "u": "https://youtu.be/-bx35iN0rEw"
+   }
+  ],
   "score_public": false,
   "perf": [
    [
