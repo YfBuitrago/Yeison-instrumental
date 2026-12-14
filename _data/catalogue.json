@@ -28,10 +28,6 @@
   "desc": "A suite in three movements inspired by poems by the Colombian writer Wiñay Mallki (Fredy Chikangana), whose work explores humanity's relationship with nature and with water as a bearer of memory, history and hope. The movements lead from contemplation and introspection to a ritual act with Andean roots that evokes the identity and resistance of the Yanakuna people.",
   "links": [
    {
-    "k": "audio",
-    "u": "https://drive.google.com/drive/folders/14zd8HkVWX6yBqcCYP_p1LlOXxoVJ9ph2?usp=share_link"
-   },
-   {
     "k": "score",
     "u": "https://drive.google.com/file/d/1AYGw1RRS5ZzdPvahjK68MLYUGAPlD-C1/view?usp=share_link"
    },
@@ -140,12 +136,7 @@
   "instr": "",
   "notes": [],
   "desc": "",
-  "links": [
-   {
-    "k": "audio",
-    "u": "https://on.soundcloud.com/eymyv"
-   }
-  ],
+  "links": [],
   "score_public": false,
   "perf": []
  },

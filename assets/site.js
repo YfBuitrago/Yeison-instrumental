@@ -102,6 +102,22 @@ $$('[data-ytslot]').forEach(b => b.addEventListener('click', () => {
   slot.append(f); slot.classList.add('on', 'vid');
 }));
 
+// Other video players (Google Drive, Adobe, Facebook) open the same way
+$$('[data-frame]').forEach(b => b.addEventListener('click', () => {
+  const slot = document.getElementById(b.dataset.target);
+  const open = b.getAttribute('aria-expanded') === 'true';
+  slot.parentElement.querySelectorAll('[aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+  slot.innerHTML = ''; slot.classList.remove('on', 'vid');
+  if (open) return;
+  b.setAttribute('aria-expanded', 'true');
+  const f = document.createElement('iframe');
+  f.title = b.getAttribute('aria-label') || 'Video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.src = b.dataset.frame;
+  slot.append(f); slot.classList.add('on', 'vid');
+}));
+
 // Contact form: arriving from "Request score" fills in the topic and the work
 {
   const w = new URLSearchParams(location.search).get('work');

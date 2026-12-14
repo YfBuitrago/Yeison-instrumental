@@ -1,4 +1,4 @@
-import json, html, os
+import json, html, os, re
 OUT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = 'https://yeisonbuitrago.com'
 e = html.escape
@@ -290,6 +290,19 @@ def yt_id(u):
     return vid, t
 
 
+def embed_url(u):
+    """Player address for videos hosted outside YouTube, so they play inside the page."""
+    import urllib.parse as up
+    m = re.search(r'drive\.google\.com/file/d/([\w-]+)', u)
+    if m:
+        return f'https://drive.google.com/file/d/{m.group(1)}/preview'
+    if 'adobe.io' in u and '/embed' in u:
+        return u
+    if 'facebook.com' in u and '/videos/' in u:
+        return 'https://www.facebook.com/plugins/video.php?show_text=false&href=' + up.quote(u, safe='')
+    return ''
+
+
 def work_actions(w, i):
     acts = []
     for k, l in enumerate(w['links']):
@@ -303,6 +316,8 @@ def work_actions(w, i):
             if 'youtube.com' in u or 'youtu.be' in u:
                 vid, t = yt_id(u)
                 acts.append(f'<button class="mini" type="button" data-ytslot="{vid}" data-start="{e(t)}" data-target="slot-{i}" aria-expanded="false" aria-label="Watch {e(w["title"])}">{EYE} Watch</button>')
+            elif embed_url(u):
+                acts.append(f'<button class="mini" type="button" data-frame="{e(embed_url(u))}" data-target="slot-{i}" aria-expanded="false" aria-label="Watch {e(w["title"])}">{EYE} Watch</button>')
             else:
                 acts.append(f'<a class="mini" href="{e(u)}" rel="noopener" target="_blank">Watch {EXT}</a>')
         elif l['k'] == 'score' and w['score_public']:
