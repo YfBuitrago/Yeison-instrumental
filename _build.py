@@ -421,7 +421,7 @@ page('photos.html', 'Photos', 'Photographs of Yeison Buitrago Vargas and his mus
 
 # ---------- EVENTS ----------
 PAST = [('6–13 Aug', 'Colombia', 'National tour', 'Colisionantes: Das grüne Wunder',
-         "Youth Philharmonic of Colombia, conducted by Paolo Bortolameolli, with Mahler's Symphony No. 5. Cali, Pereira, Manizales, Medellín and Bogotá.",
+         "Youth Philharmonic of Colombia, conducted by Paolo Bortolameolli, with Mahler's Symphony No. 5. Teatro Municipal Enrique Buenaventura, Cali; Teatro Municipal Santiago Londoño, Pereira; Teatro Los Fundadores, Manizales; Teatro Metropolitano José Gutiérrez Gómez, Medellín; Teatro Mayor Julio Mario Santo Domingo, Bogotá.",
          [('Press', 'https://www.publimetro.co/cultura/2026/08/05/filarmonica-joven-de-colombia-llevara-la-gira-colisionantes-a-cinco-ciudades-con-musica-y-bienestar-emocional/')]),
         ('16 Jul', 'Medellín', 'Festival MedeSax', 'Obertura Concertante', 'EAFIT Symphony Orchestra, conducted by Daniel Ruda Blanco. Universidad de Antioquia.', []),
         ('8 May', 'Vienna', 'Premiere, Suena Festival', 'Die Hyaden', 'Ensemble Konstellationen, conducted by Jaime Wolfson. Klangtheater, mdw.', [('Festival', 'https://www.suenafestival.com/programa-2026')]),
