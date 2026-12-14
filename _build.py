@@ -233,7 +233,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
     <ol class="wlist">
       {wrow(0, 'Das grüne Wunder', 'For orchestra', 'dgw')}
       {wrow(1, 'Inaudita Tempora', 'Live at the Joseph Haydn Saal, Vienna', 'inaudita')}
-      {wrow(2, 'Begegnungen mit dem Krieg', 'For saxophone quartet', 'begeg', True)}
+      {wrow(2, 'Impromptu', 'For solo marimba', 'marimba')}
       {wrow(3, 'Memoria del Extravío', 'Live in Düsseldorf', 'extravio')}
       {wrow(4, 'Die Hyaden', 'For 12 violins, Ensemble Konstellationen', 'hyaden')}
     </ol>
