@@ -207,7 +207,7 @@ def vid(yid, title, text, img=None):
 
 # ---------- HOME ----------
 home_ld = {"@context": "https://schema.org", "@type": "Person", "name": "Yeison Buitrago Vargas",
-           "jobTitle": "Composer and conductor", "url": DOMAIN, "image": DOMAIN + "/img/portrait.webp",
+           "jobTitle": ["Composer", "Conductor", "Educator"], "url": DOMAIN, "image": DOMAIN + "/img/portrait.webp",
            "homeLocation": {"@type": "Place", "name": "Vienna, Austria"}, "nationality": "Colombian",
            "alumniOf": ["University of Music and Performing Arts Vienna", "National University of Colombia"],
            "sameAs": [u for u, _, _ in SOCIAL]}
@@ -215,7 +215,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
   <img src="img/hero.webp" alt="An orchestra on stage under a large projection of flames, in a concert hall lit in deep blue" fetchpriority="high" width="1920" height="1440">
   <div class="wrap" data-enter>
     <h1 id="hero-h">Yeison Buitrago Vargas</h1>
-    <p class="role">Composer and conductor, Vienna</p>
+    <p class="role">Composer · Conductor · Educator<span class="loc">Based in Vienna</span></p>
     <p class="sub">Music for orchestra, ensembles, voices and live electronics, where texture, energy and the rhythms and colours of Latin America meet the concert hall.</p>
     <div class="acts"><a class="btn primary" href="#listen">Listen now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
     <a class="next" href="#tour"><b>On tour 2027</b><span>Cimarrones with the Filarmónica Joven de Colombia: 11 concerts, Dortmund to Barcelona</span></a>
@@ -267,8 +267,8 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
     <div class="acts"><a class="btn primary" href="contact.html">Get in touch {ARROW}</a></div>
   </div>
 </section>'''
-page('index.html', 'Yeison Buitrago Vargas, composer and conductor',
-     'Colombian composer and conductor based in Vienna. Cimarrones, a new overture, tours Europe with the Filarmónica Joven de Colombia in 2027.',
+page('index.html', 'Yeison Buitrago Vargas, composer, conductor and educator',
+     'Colombian composer, conductor and educator based in Vienna. Cimarrones, a new overture, tours Europe with the Filarmónica Joven de Colombia in 2027.',
      home, home_ld)
 
 # ---------- WORKS ----------
