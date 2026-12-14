@@ -461,16 +461,15 @@ HIGHLIGHTS = [
     ('2025', 'Grant', 'Start-Stipendium für Musik',
      'Awarded by the Austrian Federal Ministry for Arts and Culture.', None),
     ('2024', 'KlangBildKlang winner', 'Das grüne Wunder',
-     'Premiered at the Wiener Konzerthaus. The Filarmónica Joven de Colombia later performed it on its 2026 Colisionantes tour.', None),
+     'The prize was its premiere at the Wiener Konzerthaus. The Filarmónica Joven de Colombia later performed it on its 2026 Colisionantes tour.', None),
     ('2023', 'National Composition Prize', 'Obertura concertante',
      'Awarded by the Orquesta Sinfónica Nacional de Colombia. Set piece of the country\'s first National Conducting Competition.', None),
 ]
 AWARDS = [
     ('2026', 'Selected', 'aNOther Festival, Vienna'),
-    ('2026', 'Performance', 'Das grüne Wunder on the Colisionantes tour of the Filarmónica Joven de Colombia'),
     ('2025', 'Grant', 'Start-Stipendium für Musik, Austrian Federal Ministry for Arts and Culture'),
     ('2025', 'Winner', 'Planet Zauberflöte project competition, NEST Wien'),
-    ('2024', 'Winner', 'KlangBildKlang competition, with the premiere of Das grüne Wunder at the Wiener Konzerthaus'),
+    ('2024', 'Winner', 'KlangBildKlang competition. The prize: the premiere of Das grüne Wunder at the Wiener Konzerthaus'),
     ('2023', 'First prize', 'National Composition Prize, Orquesta Sinfónica Nacional de Colombia, for Obertura concertante'),
     ('2021', 'Prize', 'Bogotá Composition Prize'),
     ('2021', 'Prize', 'International composition competition, Franz Schubert Konservatorium, Vienna'),
