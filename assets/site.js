@@ -286,7 +286,7 @@ if (lb) {
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('stage')) lb.close(); });
 }
 
-// Contact form: sends only when an endpoint is configured
+// Contact form: sent through Netlify Forms, which forwards each message by email
 const form = $('#contact-form');
 if (form) {
   const status = $('#form-status');
@@ -305,7 +305,7 @@ if (form) {
     if (!endpoint) { status.textContent = 'The form is not connected to an email service yet, so nothing was sent. Please use the links on this page in the meantime.'; return; }
     status.textContent = 'Sending…';
     try {
-      const r = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      const r = await fetch(endpoint, { method: 'POST', body: new URLSearchParams(new FormData(form)).toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
       if (!r.ok) throw new Error(r.status);
       form.reset(); status.textContent = 'Thank you. Your message was sent.';
     } catch { status.textContent = 'The message could not be sent. Please try again later.'; }

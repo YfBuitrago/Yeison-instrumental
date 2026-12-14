@@ -691,7 +691,9 @@ contact = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,180
       <p class="lede">Commissions, performances, collaborations, press and perusal scores. I reply personally, usually within a few days.</p>
       <ul class="social">{soc}</ul>
     </div>
-    <form id="contact-form" data-endpoint="" novalidate>
+    <form id="contact-form" name="contact" method="POST" action="/contact.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" data-endpoint="/" novalidate>
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required><span class="err" id="c-name-err" aria-live="polite"></span></label>
       <label for="c-email">Email address<input id="c-email" name="email" type="email" autocomplete="email" required><span class="err" id="c-email-err" aria-live="polite"></span></label>
       <label for="c-topic">Topic<select id="c-topic" name="topic"><option>Commission</option><option>Performance of a work</option><option>Score request</option><option>Press</option><option>Something else</option></select></label>
