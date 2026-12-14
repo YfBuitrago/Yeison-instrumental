@@ -293,7 +293,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
       {wrow(0, 'Das grüne Wunder', 'For orchestra · Live at the Konzerthaus, Vienna', 'dgw')}
       {wrow(1, 'Inaudita Tempora', 'For ensemble · Live at the Joseph Haydn Saal, Vienna', 'inaudita')}
       {wrow(2, 'Impromptu', 'For solo marimba · Recorded in Bogotá D.C.', 'marimba')}
-      {wrow(3, 'Memoria del Extravío', 'For ensemble · Live in Düsseldorf', 'extravio')}
+      {wrow(3, 'Memoria del Extravío', 'For ensemble · Recorded in Düsseldorf', 'extravio')}
       {wrow(4, 'Die Hyaden', 'For 12 violins · Live at the Klangtheater, mdw Vienna', 'hyaden')}
     </ol>
     <p style="margin-top:30px"><a class="link" href="works.html">See all works {ARROW}</a></p>
