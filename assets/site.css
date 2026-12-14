@@ -389,3 +389,5 @@ h2.sm{font-size:clamp(28px,3vw,38px);margin-bottom:22px}
 .hl .what,.hl h3{padding-right:clamp(96px,9vw,150px)}
 .aw-grid > div:first-child{position:sticky;top:110px}
 @media(max-width:860px){.aw-grid > div:first-child{position:static}.hl .what,.hl h3{padding-right:84px}}
+/* open mobile menu: a blurred header would trap the full-screen menu inside its own height */
+.hdr.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-color:transparent;transition:none}
