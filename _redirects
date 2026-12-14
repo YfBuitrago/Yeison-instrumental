@@ -1,3 +1,15 @@
+# Private folders: never served
 /.claude/*  /404.html  404!
 /_variants/*  /404.html  404!
 /_data/*  /404.html  404!
+
+# Old Adobe Portfolio addresses -> new pages (permanent, so search engines move them over)
+/welcome                         /                   301
+/work                            /works.html         301
+/concert-music-instrumental      /works.html         301
+/live-performances-projects      /live.html          301
+/upcoming-events                 /events.html        301
+/bio                             /bio.html           301
+/contact                         /contact.html       301
+/album                           /photos.html        301
+/bso-original-music-for-movies   /                   301
