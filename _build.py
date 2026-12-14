@@ -137,6 +137,17 @@ def keep_names(doc):
     return ''.join(out)
 
 
+def external_new_tab(doc):
+    """Links that leave the site open in a new tab, so the page stays open."""
+    def fix(m):
+        tag = m.group(0)
+        if 'target=' in tag:
+            return tag
+        rel = '' if 'rel=' in tag else ' rel="noopener"'
+        return tag[:-1] + f' target="_blank"{rel}>'
+    return re.sub(r'<a\s[^>]*href="(?:https?:)?//[^"]*"[^>]*>', fix, doc)
+
+
 def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
     url = DOMAIN + '/' + ('' if fname == 'index.html' else fname)
     nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a></li>' for h, t in NAV)
@@ -195,7 +206,7 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
 </html>
 '''
     with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
-        f.write(keep_names(doc))
+        f.write(external_new_tab(keep_names(doc)))
 
 
 # Cimarrones section style. 'still' = wine glow, nothing moving (current).
@@ -291,9 +302,9 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
     <p class="lede">Five recordings to start with. Press a title to play it here.</p>
     <ol class="wlist">
       {wrow(0, 'Das grüne Wunder', 'For orchestra · Live at the Konzerthaus, Vienna', 'dgw')}
-      {wrow(1, 'Inaudita Tempora', 'For ensemble · Live at the Joseph Haydn Saal, Vienna', 'inaudita')}
-      {wrow(2, 'Impromptu', 'For solo marimba · Recorded in Bogotá D.C.', 'marimba')}
-      {wrow(3, 'Memoria del Extravío', 'For ensemble · Recorded in Düsseldorf', 'extravio')}
+      {wrow(1, 'Memoria del Extravío', 'For ensemble · Recorded in Düsseldorf', 'extravio')}
+      {wrow(2, 'Inaudita Tempora', 'For ensemble · Live at the Joseph Haydn Saal, Vienna', 'inaudita')}
+      {wrow(3, 'Impromptu', 'For solo marimba · Recorded in Bogotá D.C.', 'marimba')}
       {wrow(4, 'Die Hyaden', 'For 12 violins · Live at the Klangtheater, mdw Vienna', 'hyaden')}
     </ol>
     <p style="margin-top:30px"><a class="link" href="works.html">See all works {ARROW}</a></p>
