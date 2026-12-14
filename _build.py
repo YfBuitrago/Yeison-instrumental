@@ -67,7 +67,6 @@ def icon_links(names, cls='si'):
 HEAD_SOC = ['SoundCloud', 'Spotify', 'YouTube', 'Instagram']
 ALL_SOC = HEAD_SOC + ['LinkedIn']
 
-FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238e1b2e'/%3E%3Cstop offset='1' stop-color='%232a0610'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23f3ece4'%3EYB%3C/text%3E%3C/svg%3E"
 
 
 def next_concert():
@@ -148,7 +147,7 @@ def external_new_tab(doc):
     return re.sub(r'<a\s[^>]*href="(?:https?:)?//[^"]*"[^>]*>', fix, doc)
 
 
-def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
+def page(fname, title, desc, body, ld=None, og_img='img/share/home.jpg', tab_title=None):
     url = DOMAIN + '/' + ('' if fname == 'index.html' else fname)
     nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a></li>' for h, t in NAV)
     lds = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ''
@@ -158,7 +157,7 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(full_title)}</title>
+<title>{e(tab_title or full_title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#0b0809">
@@ -168,8 +167,12 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAIN}/{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,300..700;1,400&family=Ancizar+Serif:ital,wght@0,300..600;1,300..600&display=swap" rel="stylesheet">
@@ -342,7 +345,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
 </section>'''
 page('index.html', 'Yeison Buitrago Vargas, composer, conductor and educator',
      'Colombian composer, conductor and educator based in Vienna. Cimarrones, a new overture, tours Europe with the Filarmónica Joven de Colombia in 2027.',
-     home, home_ld)
+     home, home_ld, tab_title='Yeison Buitrago, composer')
 
 # ---------- WORKS ----------
 # Full catalogue, taken from the catalogue PDF (_data/catalogue.json).
@@ -456,7 +459,7 @@ works = f'''<section class="phero" aria-labelledby="w-h">
     <p style="margin-top:28px"><a class="link" href="live.html">See the projects on video {ARROW}</a></p>
   </div>
 </section>'''
-page('works.html', 'Works', 'Complete catalogue of works by Yeison Buitrago Vargas: orchestral, band, chamber, vocal and electroacoustic music, with recordings, videos and scores.', works, og_img='img/a3.webp')
+page('works.html', 'Works', 'Complete catalogue of works by Yeison Buitrago Vargas: orchestral, band, chamber, vocal and electroacoustic music, with recordings, videos and scores.', works, og_img='img/share/works.jpg')
 
 arr_body = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,180px)" aria-labelledby="a-h">
   <div class="wrap">
@@ -467,7 +470,7 @@ arr_body = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,18
     <p style="margin-top:34px"><a class="link" href="works.html">Back to the catalogue of works {ARROW}</a></p>
   </div>
 </section>'''
-page('arrangements.html', 'Arrangements', 'Arrangements by Yeison Buitrago Vargas for symphonic band, children\'s band and chamber ensembles, including three Best Arrangement winners at Colombia\'s National Band Competition.', arr_body, og_img='img/a3.webp')
+page('arrangements.html', 'Arrangements', 'Arrangements by Yeison Buitrago Vargas for symphonic band, children\'s band and chamber ensembles, including three Best Arrangement winners at Colombia\'s National Band Competition.', arr_body, og_img='img/share/works.jpg')
 
 # ---------- LIVE ----------
 def row(media, meta, title, text, acts=''):
@@ -505,7 +508,7 @@ live = f'''<section class="phero" aria-labelledby="l-h">
     <div class="acts"><a class="btn primary" href="contact.html">Start a conversation {ARROW}</a><a class="btn ghost" href="photos.html">See the photos</a></div>
   </div>
 </section>'''
-page('live.html', 'Live performances and projects', 'Premieres, festival projects and new concert formats by composer Yeison Buitrago Vargas, from Vienna to Zurich, Düsseldorf and Bogotá.', live, og_img='img/a15.webp')
+page('live.html', 'Live performances and projects', 'Premieres, festival projects and new concert formats by composer Yeison Buitrago Vargas, from Vienna to Zurich, Düsseldorf and Bogotá.', live, og_img='img/share/live.jpg')
 
 # ---------- PHOTOS ----------
 PHOTOS = [('hero', 'An orchestra under a projection of flames, in a hall lit in blue', 1920, 1440),
@@ -544,7 +547,7 @@ photos = f'''<section class="phero" aria-labelledby="p-h">
   <button class="nx" type="button" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   <p class="n"></p>
 </dialog>'''
-page('photos.html', 'Photos', 'Photographs of Yeison Buitrago Vargas and his music on stage, in rehearsal and in the studio.', photos, og_img='img/a2.webp')
+page('photos.html', 'Photos', 'Photographs of Yeison Buitrago Vargas and his music on stage, in rehearsal and in the studio.', photos, og_img='img/share/photos.jpg')
 
 # ---------- EVENTS ----------
 PAST = [('6–13 Aug', 'Colombia', 'National tour', 'Colisionantes: Das grüne Wunder',
@@ -578,7 +581,7 @@ events = f'''<section class="phero" aria-labelledby="e-h">
     <ol class="past">{past}</ol>
   </div>
 </section>'''
-page('events.html', 'Events', 'Upcoming concerts: Cimarrones on tour with the Filarmónica Joven de Colombia in Dortmund, Cologne, Vienna, Hamburg, Paris, Madrid, Barcelona and more, February and March 2027.', events, ev_ld, og_img='img/a9.webp')
+page('events.html', 'Events', 'Upcoming concerts: Cimarrones on tour with the Filarmónica Joven de Colombia in Dortmund, Cologne, Vienna, Hamburg, Paris, Madrid, Barcelona and more, February and March 2027.', events, ev_ld, og_img='img/share/events.jpg')
 
 # ---------- BIO ----------
 HIGHLIGHTS = [
@@ -663,7 +666,7 @@ bio = f'''<section class="band glow" style="padding-top:clamp(130px,14vw,180px)"
     <div class="acts"><a class="btn primary" href="contact.html">Contact {ARROW}</a></div>
   </div>
 </section>'''
-page('bio.html', 'Biography', 'Biography of Yeison Buitrago Vargas, Colombian composer, conductor and music educator based in Vienna, graduate of mdw Vienna and the National University of Colombia.', bio, og_img='img/portrait.webp')
+page('bio.html', 'Biography', 'Biography of Yeison Buitrago Vargas, Colombian composer, conductor and music educator based in Vienna, graduate of mdw Vienna and the National University of Colombia.', bio, og_img='img/share/bio.jpg')
 
 # ---------- CONTACT ----------
 soc = ''.join(f'<li><a href="{u}" rel="noopener" style="--c:{BRAND[n][1]}"><span class="sn">{icon(n, 22)}{n}</span> <span>{h}</span></a></li>' for u, n, h in SOCIAL)
