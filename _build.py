@@ -217,12 +217,12 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h">Yeison Buitrago Vargas</h1>
     <p class="role">Composer and conductor, Vienna</p>
     <p class="sub">Music for orchestra, ensembles, voices and live electronics, where texture, energy and the rhythms and colours of Latin America meet the concert hall.</p>
-    <div class="acts"><a class="btn primary" href="works.html">Listen to the works {ARROW}</a></div>
+    <div class="acts"><a class="btn primary" href="#listen">Listen now <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
     <a class="next" href="#tour"><b>On tour 2027</b><span>Cimarrones with the Filarmónica Joven de Colombia: 11 concerts, Dortmund to Barcelona</span></a>
   </div>
 </section>
 {tour_block()}
-<section class="band glow" aria-labelledby="listen-h">
+<section class="band glow" id="listen" aria-labelledby="listen-h">
   <div class="wrap">
     <p class="kicker">Recordings</p>
     <h2 id="listen-h">Listen now</h2>
