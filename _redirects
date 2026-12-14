@@ -2,6 +2,8 @@
 /.claude/*  /404.html  404!
 /_variants/*  /404.html  404!
 /_data/*  /404.html  404!
+/_build.py  /404.html  404!
+/README.md  /404.html  404!
 
 # Old Adobe Portfolio addresses -> new pages (permanent, so search engines move them over)
 /welcome                         /                   301
