@@ -78,6 +78,65 @@ def next_concert():
             f'<span class="nc">{dd} {d[:4]}: Cimarrones at {e(hall)}</span><span class="go">{ARROW}</span></a>')
 
 
+# ---------- KEEP NAMES FROM BEING MACHINE-TRANSLATED ----------
+# Browser translation (Chrome, Safari) may translate the page text, but work titles
+# and proper names stay as written: they are wrapped in translate="no".
+NO_TRANSLATE = [
+    'Yeison Buitrago Vargas', 'Yeison Buitrago',
+    'Filarmónica Joven de Colombia', 'Orquesta Sinfónica Nacional de Colombia', 'Fundación Bolívar Davivienda',
+    'Ehrphilharmonie Wien', 'Ensemble Konstellationen',
+    'Konzerthaus Dortmund', 'Philharmonie Köln', 'Wiener Konzerthaus', 'Elbphilharmonie Hamburg', 'Elbphilharmonie',
+    'Tonhalle Düsseldorf', 'Konzerthaus Freiburg', 'Alte Oper Frankfurt', 'Tonhalle Zürich', 'Philharmonie de Paris',
+    'Auditorio Nacional', 'Palau de la Música Catalana', 'Ehrbar Saal', 'Ehrbarsaal', 'Klangtheater', 'Joseph Haydn Saal',
+    'Teatro Municipal Enrique Buenaventura', 'Teatro Municipal Santiago Londoño', 'Teatro Los Fundadores',
+    'Teatro Metropolitano José Gutiérrez Gómez', 'Teatro Mayor Julio Mario Santo Domingo',
+    'Auditorio León de Greiff', 'Auditorio Fabio Lozano', 'Robert Schumann Hochschule Düsseldorf',
+    'Zürcher Hochschule der Künste', 'Universidad de Antioquia',
+    'KlangBildKlang', 'aNOther Festival', 'Suena Festival', 'Festival MedeSax', 'Colisionantes',
+    'Start-Stipendium für Musik', 'Planet Zauberflöte', 'NEST Wien', 'Klingende Zeitgeschichte', 'Sin Fronteras',
+    'Andrés Orozco-Estrada', 'Paolo Bortolameolli', 'Daniel Ruda Blanco', 'Andrea Götsch', 'Jaime Wolfson',
+    'Doina-Cezara Procopciuc', 'Wiñay Mallki', 'Fredy Chikangana', 'Benkos Biohó', 'Annja Krautgasser',
+    'Emil Nolde', 'Guillermo Velásquez Forero', 'Hanna Abril', 'San Basilio de Palenque',
+    'Erinnerungen der Wassergeister', 'Wege ohne Rückkehr', 'Eisiges Flüstern', 'Im Stillen Suchen',
+    'Impromptu para marimba',
+]
+_GENERIC = {'Impromptu', 'Sonata'}
+
+
+def _names():
+    try:
+        titles = [w['title'] for w in json.load(open(os.path.join(OUT, '_data', 'catalogue.json'), encoding='utf-8'))]
+    except FileNotFoundError:
+        titles = []
+    titles += ['Das Haus und das Feuer', 'Obertura Concertante', 'Noldes Mondnacht']
+    names = {n for n in NO_TRANSLATE + titles if n not in _GENERIC and len(n) > 3}
+    return sorted(names, key=len, reverse=True)
+
+
+_NT_RE = None
+
+
+def keep_names(doc):
+    """Wrap names in page text (never in tags, attributes, scripts or the title) with translate="no"."""
+    global _NT_RE
+    if _NT_RE is None:
+        _NT_RE = re.compile('|'.join(re.escape(n) for n in _names()))
+    out, skip = [], 0
+    for part in re.split(r'(<[^>]+>)', doc):
+        if part.startswith('<'):
+            tag = part[1:].split()[0].rstrip('>').lower() if len(part) > 1 else ''
+            if tag in ('script', 'style', 'title', 'textarea', 'option', 'select'):
+                skip += 1
+            elif tag in ('/script', '/style', '/title', '/textarea', '/option', '/select'):
+                skip = max(0, skip - 1)
+            out.append(part)
+        elif skip or not part.strip():
+            out.append(part)
+        else:
+            out.append(_NT_RE.sub(lambda m: f'<span translate="no">{m.group(0)}</span>', part))
+    return ''.join(out)
+
+
 def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
     url = DOMAIN + '/' + ('' if fname == 'index.html' else fname)
     nav = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == fname else ""}>{t}</a></li>' for h, t in NAV)
@@ -136,7 +195,7 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
 </html>
 '''
     with open(os.path.join(OUT, fname), 'w', encoding='utf-8') as f:
-        f.write(doc)
+        f.write(keep_names(doc))
 
 
 # Cimarrones section style. 'still' = wine glow, nothing moving (current).
