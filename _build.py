@@ -138,10 +138,11 @@ def page(fname, title, desc, body, ld=None, og_img='img/hero.webp'):
         f.write(doc)
 
 
-# Cimarrones section style. 'marquee' = city ribbon (option B, current).
+# Cimarrones section style. 'still' = wine glow, nothing moving (current).
+# 'marquee' = ribbon of tour cities above it (option B).
 # 'aurora' = the original moving wine light. Other designs (map, pinned title,
 # tickets) are kept in _variants/cimarrones-muestras.html.
-TOUR_STYLE = 'marquee'
+TOUR_STYLE = 'still'
 
 
 TOUR_CITIES = ['Dortmund', 'Köln', 'Wien', 'Hamburg', 'Düsseldorf', 'Freiburg',
@@ -158,8 +159,10 @@ def tour_block(h='h2', kicker='European tour 2027', show_count=True):
     count = '<div class="count"><b data-until="2027-02-19">76</b><span>days to the premiere in Dortmund</span></div>' if show_count else ''
     if TOUR_STYLE == 'aurora':
         cls, deco, top = 'aurora-band', '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>', ''
-    else:
+    elif TOUR_STYLE == 'marquee':
         cls, deco, top = 'marq-band', '', marquee()
+    else:  # 'still': same wine glow, no moving parts
+        cls, deco, top = 'still-band', '', ''
     return f'''<section class="band {cls} tour" id="tour" aria-labelledby="tour-h">
   {top}{deco}
   <div class="wrap grid">
