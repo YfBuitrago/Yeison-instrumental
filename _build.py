@@ -217,7 +217,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
     <h1 id="hero-h">Yeison Buitrago Vargas</h1>
     <p class="role">Composer and conductor, Vienna</p>
     <p class="sub">Music for orchestra, ensembles, voices and live electronics, where texture, energy and the rhythms and colours of Latin America meet the concert hall.</p>
-    <div class="acts"><a class="btn primary" href="works.html">Listen to the works {ARROW}</a><a class="btn ghost" href="#tour">See the 2027 tour</a></div>
+    <div class="acts"><a class="btn primary" href="works.html">Listen to the works {ARROW}</a></div>
     <a class="next" href="#tour"><b>On tour 2027</b><span>Cimarrones with the Filarmónica Joven de Colombia: 11 concerts, Dortmund to Barcelona</span></a>
   </div>
 </section>
