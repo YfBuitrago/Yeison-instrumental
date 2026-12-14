@@ -345,7 +345,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
 </section>'''
 page('index.html', 'Yeison Buitrago Vargas, composer, conductor and educator',
      'Colombian composer, conductor and educator based in Vienna. Cimarrones, a new overture, tours Europe with the Filarmónica Joven de Colombia in 2027.',
-     home, home_ld, tab_title='Yeison Buitrago, composer')
+     home, home_ld, tab_title='Yeison Buitrago Vargas · Composer, Conductor, Educator')
 
 # ---------- WORKS ----------
 # Full catalogue, taken from the catalogue PDF (_data/catalogue.json).
