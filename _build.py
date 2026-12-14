@@ -453,23 +453,7 @@ works = f'''<section class="phero" aria-labelledby="w-h">
     <div class="filters" role="group" aria-label="Filter works">{chips}</div>
     {catalogue(CATS)}
     <a class="arrcard" href="arrangements.html"><span><b>Arrangements</b><span>{n_arr} arrangements for band and chamber ensembles, three of them winners of Best Arrangement at Colombia's National Band Competition.</span></span>{ARROW}</a>
-  </div>
-</section>
-<section class="band glow" aria-labelledby="vid-h">
-  <div class="wrap">
-    <p class="kicker">Concert videos</p>
-    <h2 id="vid-h">Watch</h2>
-    <div class="vids" style="margin-top:44px">
-      {vid('sFlo7YuvIF8', 'Memorias de los espíritus del agua', 'Ehrphilharmonie Wien, Ehrbar Saal, 2026')}
-      {vid('mZysn36KGlA', 'Das grüne Wunder', 'For orchestra, Wiener Konzerthaus')}
-      {vid('66taEZgO-TY', 'Inaudita Tempora', 'Joseph Haydn Saal, Vienna, 2025')}
-      {vid('h-Kncfiw7ho', 'Die Hyaden', 'Live audio with scrolling score. Ensemble Konstellationen')}
-      {vid('FP4L63chdyY', 'Amazonía Sonora', 'Live at aNOther Festival, Klangtheater, mdw Vienna')}
-      {vid('W318MInAsiA', 'Im Stillen Suchen', 'Second movement')}
-      {vid('vFrbo3OHrfU', 'Memoria del Extravío', 'Robert Schumann Hochschule Düsseldorf')}
-      {vid('4IAwv5u4Vc0', 'Vislumbrando la Llanura', 'Auditorio Fabio Lozano, Bogotá')}
-      {vid('-bx35iN0rEw', 'Scrollapse', 'Piano automaton, live video and electronics. ZHdK Zurich, 2026')}
-    </div>
+    <p style="margin-top:28px"><a class="link" href="live.html">See the projects on video {ARROW}</a></p>
   </div>
 </section>'''
 page('works.html', 'Works', 'Complete catalogue of works by Yeison Buitrago Vargas: orchestral, band, chamber, vocal and electroacoustic music, with recordings, videos and scores.', works, og_img='img/a3.webp')

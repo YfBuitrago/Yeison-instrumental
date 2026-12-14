@@ -471,6 +471,10 @@
     "k": "audio",
     "u": "https://api.soundcloud.com/playlists/2219559002",
     "list": true
+   },
+   {
+    "k": "video",
+    "u": "https://www.youtube.com/watch?v=W318MInAsiA"
    }
   ],
   "score_public": false,
