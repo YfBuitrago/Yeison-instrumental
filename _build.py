@@ -17,6 +17,7 @@ SC = {
     'begeg3': 'https://api.soundcloud.com/tracks/2242282214?secret_token=s-uF26oaAxuJi',
     'nolde': 'https://api.soundcloud.com/tracks/1871643324?secret_token=s-xu1m3XLWxNl',
     'haus': 'https://api.soundcloud.com/tracks/1606792719',
+    'hyaden': 'https://api.soundcloud.com/tracks/2456634081?secret_token=s-yOQIMAfKbLe',
     'extravio': 'https://api.soundcloud.com/tracks/1332298261',
     'begeg': 'https://api.soundcloud.com/playlists/2219559002',
 }
@@ -232,7 +233,7 @@ home = f'''<section class="hero" aria-labelledby="hero-h">
       {wrow(1, 'Inaudita Tempora', 'Live at the Joseph Haydn Saal, Vienna', 'inaudita')}
       {wrow(2, 'Begegnungen mit dem Krieg', 'For saxophone quartet', 'begeg', True)}
       {wrow(3, 'Memoria del Extravío', 'Live in Düsseldorf', 'extravio')}
-      {wrow(4, 'Das Haus und das Feuer', 'For recitation and ensemble', 'haus')}
+      {wrow(4, 'Die Hyaden', 'For 12 violins, Ensemble Konstellationen', 'hyaden')}
     </ol>
     <p style="margin-top:30px"><a class="link" href="works.html">See all works {ARROW}</a></p>
   </div>
