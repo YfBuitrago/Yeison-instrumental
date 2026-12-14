@@ -131,17 +131,27 @@ $$('.wave[data-seed]').forEach((w, k) => {
     if (seekTo != null) s.seek = seekTo;
     if (s.w) { s.w.play(); return; }
     r.classList.add('loading');
+    s.timer = setTimeout(() => { if (!r.classList.contains('playing')) fallback(r); }, 6000);
+    // The control script must be listening before the player starts loading,
+    // or the player's "ready" signal is missed and the first press does nothing.
+    let SCapi;
+    try { SCapi = await api(); } catch (e) { fallback(r); return; }
     const f = document.createElement('iframe');
     f.title = 'SoundCloud player: ' + r.querySelector('.dot').dataset.label;
     f.allow = 'autoplay; encrypted-media';
     f.src = SC(r.dataset.track, true);
     r.querySelector('.embed').append(f);
-    s.timer = setTimeout(() => { if (!r.classList.contains('playing')) fallback(r); }, 6000);
-    let SCapi;
-    try { SCapi = await api(); } catch (e) { fallback(r); return; }
     const w = SCapi.Widget(f); s.w = w;
     const E = SCapi.Widget.Events;
-    w.bind(E.READY, () => { w.getDuration(d => { s.dur = d; paint(r); }); if (cur === r) w.play(); });
+    let ready = false;
+    const kick = () => { if (cur === r && !s.held && !r.classList.contains('playing')) w.play(); };
+    w.bind(E.READY, () => {
+      ready = true;
+      w.getDuration(d => { s.dur = d; paint(r); });
+      kick(); setTimeout(kick, 900); setTimeout(kick, 2200);
+    });
+    // safety net, in case the ready signal still slips past
+    f.addEventListener('load', () => setTimeout(() => { if (!ready) kick(); }, 1200));
     w.bind(E.PLAY, () => {
       if (cur !== r) { w.pause(); return; }
       setPlaying(r, true);
@@ -159,7 +169,8 @@ $$('.wave[data-seed]').forEach((w, k) => {
   };
   const toggle = r => {
     const s = S(r);
-    if (cur === r && s.w && r.classList.contains('playing')) { s.w.pause(); return; }
+    if (cur === r && s.w && r.classList.contains('playing')) { s.held = true; s.w.pause(); return; }
+    s.held = false;
     start(r);
   };
   const frac = (wv, x) => { const b = wv.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - b.left) / b.width)); };
