@@ -428,7 +428,7 @@ h2.sm{font-size:clamp(28px,3vw,38px);margin-bottom:22px}
 .cat .perf b{display:inline-block;margin-right:10px;padding:3px 9px;border-radius:999px;background:rgba(142,27,46,.45);color:#f6d6dc;font:600 12.5px/1.3 var(--sans);vertical-align:1px}
 
 /* Listen now: each recording plays on its own waveform */
-.trk{display:grid;grid-template-columns:56px minmax(0,15em) minmax(0,1fr) 6.5em;align-items:center;gap:6px 24px;padding:20px 4px;cursor:pointer;transition:background .3s,padding .3s var(--ease)}
+.trk{display:grid;grid-template-columns:56px minmax(0,21em) minmax(0,1fr) 6.5em;align-items:center;gap:6px 24px;padding:20px 4px;cursor:pointer;transition:background .3s,padding .3s var(--ease)}
 .trk:hover,.trk.on{background:linear-gradient(90deg,rgba(142,27,46,.16),transparent 70%);padding-inline:14px}
 .trk .dot{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,236,228,.28);background:none;color:var(--ink);cursor:pointer;transition:background .3s,border-color .3s,transform .3s var(--ease)}
 .trk:hover .dot,.trk.on .dot{background:linear-gradient(135deg,var(--wb),var(--wine));border-color:transparent;transform:scale(1.05)}
